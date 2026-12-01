@@ -757,14 +757,18 @@ footer.site-footer{display:block;padding:0;background:#08080a;color:#aaa}
 }
 
 
-/* Avis authentiques : consultation sur Facebook, aucun dépôt sur le site. */
+/* Avis authentiques : cartes courtes avec sources vérifiables, aucun formulaire sur le site. */
 .facebook-reviews-section{background:#101014;color:#fff;padding-top:24px;padding-bottom:38px;border-top:1px solid #25242a;scroll-margin-top:94px}
-.facebook-reviews-inner{width:min(100%,1000px);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:22px;border:1px solid #39363e;border-left:3px solid var(--red);background:#1b1a20;padding:21px 24px}
-.facebook-reviews-heading{min-width:0}
+.facebook-reviews-inner{width:min(100%,1000px);margin:0 auto}
+.facebook-reviews-heading{margin-bottom:17px}
 .facebook-reviews-heading .eyebrow{margin-bottom:6px}
-.facebook-reviews-heading h2{font:800 clamp(25px,3vw,34px)/1.08 'Barlow Condensed',sans-serif;text-transform:uppercase;margin:0 0 7px}
-.facebook-reviews-heading p:not(.eyebrow){font-size:12px;line-height:1.55;color:#c9c3cb;margin:0;max-width:570px}
-.facebook-reviews-link{flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:12px 15px;border:1px solid #6378aa;background:#20335a;color:#fff;font-size:12px;font-weight:800;white-space:nowrap;transition:background .2s,border-color .2s}
-.facebook-reviews-link:hover,.facebook-reviews-link:focus-visible{background:#345596;border-color:#94b1ef}
-.facebook-reviews-icon{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:4px;background:#fff;color:#203e7d;font:bold 21px Arial,sans-serif}
-@media(max-width:700px){.facebook-reviews-section{padding:18px 22px 32px}.facebook-reviews-inner{flex-direction:column;align-items:stretch;padding:18px}.facebook-reviews-link{align-self:flex-start;white-space:normal}}
+.facebook-reviews-heading h2{font:800 clamp(25px,3vw,34px)/1.08 'Barlow Condensed',sans-serif;text-transform:uppercase;margin:0}
+.facebook-reviews-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.facebook-review-card{display:flex;flex-direction:column;min-width:0;background:#1b1a20;border:1px solid #39363e;border-top:3px solid var(--red);padding:19px 21px}
+.facebook-review-source{font-size:10px;font-weight:800;letter-spacing:1px;color:#ff9da7;margin:0 0 10px}
+.facebook-review-card blockquote{margin:0 0 14px;padding-left:13px;border-left:2px solid #c93545;color:#eee0e5;font:600 italic clamp(15px,1.9vw,19px)/1.5 'DM Sans',sans-serif}
+.facebook-review-byline{font-size:11px;color:#bbb4c0;margin:auto 0 11px}
+.facebook-review-card a{font-size:11px;font-weight:800;color:#ff9da7;text-decoration:underline;text-underline-offset:4px;align-self:start}
+.facebook-review-card a:hover,.facebook-review-card a:focus-visible{color:#fff}
+.facebook-reviews-note{font-size:10px;line-height:1.55;color:#aaa5ae;margin:15px 0 0}
+@media(max-width:700px){.facebook-reviews-section{padding:18px 22px 32px}.facebook-reviews-grid{grid-template-columns:1fr;gap:10px}.facebook-review-card{padding:16px 18px}}
