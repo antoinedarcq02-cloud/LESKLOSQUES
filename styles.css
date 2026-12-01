@@ -667,3 +667,31 @@ footer.site-footer{display:block;padding:0;background:#08080a;color:#aaa}
 .site-footer .footer-legal a:hover,.site-footer .footer-legal a:focus-visible{color:#ff8d99}
 .site-footer .footer-social>span{font-size:14px}
 @media(max-width:800px){.site-footer .footer-main{flex-direction:column;align-items:flex-start;gap:15px}.site-footer .footer-legal{gap:12px 22px}}
+
+
+/* Articles de journaux — « Ils ont parlé de nous… » */
+.press-section{background:#f6f4f1;color:#171719;scroll-margin-top:94px}
+.press-heading{max-width:780px;margin-bottom:32px}
+.press-heading h2{margin-bottom:13px}
+.press-heading .press-intro{max-width:660px;color:#625f61;font-size:15px;margin:0;line-height:1.75}
+.press-featured{display:grid;grid-template-columns:minmax(210px,.77fr) minmax(0,1.3fr);background:#121216;color:#fff;border-top:4px solid var(--red);box-shadow:0 20px 46px rgba(0,0,0,.13);overflow:hidden}
+.press-featured-visual{min-height:290px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:14px;padding:26px;background:radial-gradient(circle at 50% 45%,#471820 0%,#1a1218 48%,#0a0a0e 100%)}
+.press-featured-visual img{width:min(85%,235px);height:auto;max-height:160px;object-fit:contain;filter:drop-shadow(0 10px 24px rgba(0,0,0,.35))}
+.press-featured-label,.press-featured-place{font:800 12px 'DM Sans',sans-serif;letter-spacing:2px;color:#f5d8db}
+.press-featured-place{color:#d39ba1;font-size:10px}
+.press-featured-content{padding:clamp(23px,3.8vw,45px);display:flex;flex-direction:column;justify-content:center}
+.press-meta{font-size:10px;font-weight:800;letter-spacing:1.3px;line-height:1.6;margin:0 0 14px;text-transform:uppercase}
+.press-featured .press-meta{color:#ff9da7}
+.press-featured h3{font:800 clamp(28px,3.5vw,43px)/1.07 'Barlow Condensed',sans-serif;text-transform:uppercase;margin:0 0 18px}
+.press-featured-content>p:not(.press-meta){font-size:14px;line-height:1.75;color:#d4cbce;margin:0 0 19px}
+.press-paper-note{display:inline-block;align-self:start;padding:9px 12px;border:1px solid #66575b;color:#f2e5e8;font-size:11px;font-weight:700}
+.press-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+.press-card{display:flex;flex-direction:column;min-width:0;background:#fff;border:1px solid #dedbd7;padding:26px;min-height:268px}
+.press-card .press-meta{color:#bb2737}
+.press-card h3{font:800 27px/1.06 'Barlow Condensed',sans-serif;text-transform:uppercase;margin:0 0 13px}
+.press-card>p:not(.press-meta){font-size:13px;line-height:1.7;color:#625d60;margin:0 0 22px}
+.press-card a{font-size:12px;font-weight:800;color:#b91e2e;text-decoration:underline;text-underline-offset:4px;margin-top:auto;align-self:start}
+.press-card a:hover,.press-card a:focus-visible{color:#82101d}
+.press-sources-note{font-size:11px;color:#666;line-height:1.6;margin:19px 0 0}
+@media(max-width:1050px){.press-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:690px){.press-featured{grid-template-columns:1fr}.press-featured-visual{min-height:185px;gap:9px}.press-featured-visual img{max-height:95px}.press-grid{grid-template-columns:1fr}.press-card{min-height:0}.press-featured-content{padding:24px}.press-card h3{font-size:25px}}
