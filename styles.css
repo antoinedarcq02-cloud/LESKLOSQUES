@@ -755,20 +755,3 @@ footer.site-footer{display:block;padding:0;background:#08080a;color:#aaa}
   .press-card h3{font-size:23px;margin-bottom:9px}
   .press-excerpt{font-size:12px;margin-bottom:12px}
 }
-
-
-/* Avis authentiques : cartes courtes avec sources vérifiables, aucun formulaire sur le site. */
-.facebook-reviews-section{background:#101014;color:#fff;padding-top:24px;padding-bottom:38px;border-top:1px solid #25242a;scroll-margin-top:94px}
-.facebook-reviews-inner{width:min(100%,1000px);margin:0 auto}
-.facebook-reviews-heading{margin-bottom:17px}
-.facebook-reviews-heading .eyebrow{margin-bottom:6px}
-.facebook-reviews-heading h2{font:800 clamp(25px,3vw,34px)/1.08 'Barlow Condensed',sans-serif;text-transform:uppercase;margin:0}
-.facebook-reviews-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.facebook-review-card{display:flex;flex-direction:column;min-width:0;background:#1b1a20;border:1px solid #39363e;border-top:3px solid var(--red);padding:19px 21px}
-.facebook-review-source{font-size:10px;font-weight:800;letter-spacing:1px;color:#ff9da7;margin:0 0 10px}
-.facebook-review-card blockquote{margin:0 0 14px;padding-left:13px;border-left:2px solid #c93545;color:#eee0e5;font:600 italic clamp(15px,1.9vw,19px)/1.5 'DM Sans',sans-serif}
-.facebook-review-byline{font-size:11px;color:#bbb4c0;margin:auto 0 11px}
-.facebook-review-card a{font-size:11px;font-weight:800;color:#ff9da7;text-decoration:underline;text-underline-offset:4px;align-self:start}
-.facebook-review-card a:hover,.facebook-review-card a:focus-visible{color:#fff}
-.facebook-reviews-note{font-size:10px;line-height:1.55;color:#aaa5ae;margin:15px 0 0}
-@media(max-width:700px){.facebook-reviews-section{padding:18px 22px 32px}.facebook-reviews-grid{grid-template-columns:1fr;gap:10px}.facebook-review-card{padding:16px 18px}}
