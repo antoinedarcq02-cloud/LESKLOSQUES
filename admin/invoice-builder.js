@@ -206,9 +206,10 @@ function lockInvoiceEditor(){
   // navigation directe vers un nouvel onglet perd le cookie de session.
   // L'aperçu et le téléchargement passent donc par fetch() dans le Manager.
   const preview=$('previewInvoice'),download=$('printInvoice');
-  preview.hidden=!invoice;
+  preview.hidden=false;
   download.hidden=!issued;
-  preview.disabled=!invoice;
+  preview.disabled=false;
+  preview.textContent=issued?'Visualiser le PDF':'Aperçu avant enregistrement';
   download.disabled=!issued;
   $('sendInvoice').hidden=!issued;
   $('markInvoicePaid').hidden=!issued;
@@ -430,8 +431,9 @@ function downloadInvoicePdfBlob(url,filename){
 }
 async function showInvoicePdf(download=false,selectedInvoice=null,actionButton=null){
   const invoice=selectedInvoice||invoiceState.current;
-  if(!invoice?.id){
-    notify('Enregistre le brouillon avant de visualiser la facture.');
+  const freshPreview=!download&&!selectedInvoice&&invoice?.status!=='emise';
+  if(!freshPreview&&!invoice?.id){
+    notify('Facture introuvable.');
     return;
   }
   if(download&&invoice.status!=='emise'){
@@ -442,13 +444,21 @@ async function showInvoicePdf(download=false,selectedInvoice=null,actionButton=n
   previewButton.disabled=true;downloadButton.disabled=true;
   if(actionButton)actionButton.disabled=true;
   try{
-    const response=await fetch(
-      '/api/admin/invoices/'+encodeURIComponent(invoice.id)+'/pdf',
-      {credentials:'same-origin',cache:'no-store',headers:{Accept:'application/pdf'}}
-    );
+    const response=freshPreview
+      ?await fetch('/api/admin/documents-preview',{
+        method:'POST',credentials:'same-origin',cache:'no-store',
+        headers:{'Content-Type':'application/json',Accept:'application/pdf'},
+        body:JSON.stringify({kind:'invoice',data:collectInvoice()})
+      })
+      :await fetch('/api/admin/invoices/'+encodeURIComponent(invoice.id)+'/pdf',{
+        credentials:'same-origin',cache:'no-store',headers:{Accept:'application/pdf'}
+      });
     if(!response.ok){
       if(response.status===401)throw Error('La session a expiré. Reconnecte-toi dans KLOSQUE MANAGER.');
-      const message=await response.text().catch(()=>'');
+      const kind=String(response.headers.get('Content-Type')||'');
+      const message=kind.includes('application/json')
+        ?(await response.json().catch(()=>({}))).error
+        :await response.text().catch(()=>'');
       throw Error(message&&message.length<180?message:'La génération du PDF a échoué.');
     }
     if(!String(response.headers.get('Content-Type')||'').toLowerCase().includes('application/pdf'))
@@ -460,13 +470,13 @@ async function showInvoicePdf(download=false,selectedInvoice=null,actionButton=n
       invoicePdfPreviewUrls.add(url);
       downloadInvoicePdfBlob(url,(invoice.number||'BROUILLON-'+invoice.id.slice(0,8))+'.pdf');
     }else{
-      await showManagerPdfPreview(blob,invoice.number||'Brouillon de facture','factures');
+      await showManagerPdfPreview(blob,freshPreview?'Aperçu non enregistré — facture':invoice.number||'Brouillon de facture','factures');
     }
   }catch(error){
     notify('PDF non ouvert : '+error.message);
   }finally{
     const current=invoiceState.current;
-    previewButton.disabled=!current?.id;
+    previewButton.disabled=false;
     downloadButton.disabled=!current?.id||current.status!=='emise';
     if(actionButton&&actionButton.isConnected)actionButton.disabled=false;
   }
