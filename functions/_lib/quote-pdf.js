@@ -140,7 +140,13 @@ export function createQuotePdf(quote,options={}){
     }
     return y;
   }
-  function pageEnd(){if(ops.length){pages.push(ops.join("\n")+"\n");ops=[];}}
+  function pageEnd(){
+    if(!ops.length)return;
+    if(options.preview)
+      text("APERCU - NON ENREGISTRE",195,30,10,true,"0.67 0.12 0.16");
+    pages.push(ops.join("\n")+"\n");
+    ops=[];
+  }
   // Largeurs de Helvetica (unités pour 1000) : éviter les libellés de totaux
   // qui débordaient sur les cellules grises et centrer les intitulés.
   const caps={A:722,B:667,C:722,D:722,E:667,F:611,G:778,H:722,I:278,
