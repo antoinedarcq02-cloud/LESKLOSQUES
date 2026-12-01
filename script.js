@@ -275,7 +275,9 @@ if (videoShell && videoFrame && videoLabel && videoLink && replayPanel && replay
     for (const [key, selector] of Object.entries(fields)) {
       const target = document.querySelector(selector);
       if (target && typeof values[key] === 'string' && values[key].trim())
-        target.textContent = values[key];
+        target.textContent = key === 'intro_text'
+          ? values[key].replace(/aujourd[’']hui\s*!/gu, 'aujourd’hui\u202f!')
+          : values[key];
     }
     let videoChanged = false;
     for (let index = 0; index < 3; index++) {
