@@ -24,9 +24,9 @@ function pdfWrap(s,max){
 }
 function dateLabel(value){return /^\d{4}-\d\d-\d\d$/.test(value||"")?value.slice(8)+"/"+value.slice(5,7)+"/"+value.slice(0,4):(value||"À préciser");}
 function money(v){return (v/100).toLocaleString("fr-FR",{minimumFractionDigits:2,maximumFractionDigits:2})+" €";}
-export function createInvoicePdf(invoice){
+export function createInvoicePdf(invoice,options={}){
   const q=invoice.data;if(!q||!Array.isArray(q.lines))throw new Error("Facture non valide.");
-  if(q.price_mode==="ttc")return createQuotePdf(invoice,{type:"invoice"});
+  if(q.price_mode==="ttc")return createQuotePdf(invoice,{...options,type:"invoice"});
   const sheets=[];let commands=[],y=795;
   function nextPage(){if(commands.length)sheets.push(commands.join("\n")+"\n");commands=[];y=795;}
   function fit(height){if(y-height<55)nextPage();}
@@ -39,6 +39,7 @@ export function createInvoicePdf(invoice){
   function field(name,val){lines(name+" : "+(val||"À préciser"),10,false,90,46);}
   write("LES KLOSQUES  -  FACTURE",24,true,"0.65 0.09 0.19");
   if(invoice.status!=="emise")write("BROUILLON - DOCUMENT NON ÉMIS",15,true,"0.75 0.1 0.1");
+  if(options.preview)write("APERCU - NON ENREGISTRE",11,true,"0.75 0.1 0.1");
   write("N° "+(invoice.number||"non attribué"),12,true);
   write("Date d'émission : "+dateLabel(q.issue_date)+"   Échéance : "+dateLabel(q.payment_due_date),10);
   section("PRESTATAIRE / ÉMETTEUR");
