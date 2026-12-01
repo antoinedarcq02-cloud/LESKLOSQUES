@@ -210,6 +210,8 @@ main::before { display: none !important; }
 .members{align-items:stretch}
 .member.member-with-photo{padding:0 0 20px;overflow:hidden;display:flex;flex-direction:column;align-items:center;background:#111115;border-bottom:3px solid var(--red)}
 .member-photo{display:block;width:100%;height:210px;object-fit:cover;border-bottom:1px solid rgba(255,255,255,.09);background:#17171b}
+/* Le liseré blanc d’Antoine est présent dans sa photo : le reproduire sur les trois autres. */
+.member-greg .member-photo,.member-jeremy .member-photo,.member-galdric .member-photo{border-bottom:2px solid #fff}
 .member-greg .member-photo{object-position:49% 35%}
 .member-jeremy .member-photo{object-position:51% 39%}
 .member-antoine .member-photo{object-position:33% 38%}
