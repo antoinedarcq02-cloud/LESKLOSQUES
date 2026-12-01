@@ -129,7 +129,8 @@ function updateQuoteLock() {
     control.disabled = locked;
   }
   $('quoteLocked').hidden = !locked;
-  $('printOfficialQuote').disabled = !officialQuoteState.current;
+  $('printOfficialQuote').disabled = false;
+  $('printOfficialQuote').textContent = locked ? 'Visualiser le PDF' : 'Aperçu avant enregistrement';
   $('downloadOfficialQuote').hidden = !officialQuoteState.current ||
     officialQuoteState.current.status !== 'finalise';
   $('downloadOfficialQuote').disabled = !officialQuoteState.current ||
@@ -442,7 +443,8 @@ function saveQuotePdfBlob(url,filename){
 }
 async function showOfficialQuotePdf(download=false,selectedQuote=null,actionButton=null){
   const quote=selectedQuote||officialQuoteState.current;
-  if(!quote?.id){notify('Enregistre le devis avant de consulter son PDF.');return;}
+  const freshPreview = !download && !selectedQuote && quote?.status !== 'finalise';
+  if(!freshPreview && !quote?.id){notify('Devis introuvable.');return;}
   if(download&&quote.status!=='finalise'){
     notify('Le téléchargement est réservé aux devis finalisés.');
     return;
@@ -451,12 +453,21 @@ async function showOfficialQuotePdf(download=false,selectedQuote=null,actionButt
   preview.disabled=save.disabled=true;
   if(actionButton)actionButton.disabled=true;
   try{
-    const response=await fetch('/api/admin/quotes/'+encodeURIComponent(quote.id)+'/pdf',{
-      credentials:'same-origin',cache:'no-store',headers:{Accept:'application/pdf'}
-    });
+    const response=freshPreview
+      ?await fetch('/api/admin/documents-preview',{
+        method:'POST',credentials:'same-origin',cache:'no-store',
+        headers:{'Content-Type':'application/json',Accept:'application/pdf'},
+        body:JSON.stringify({kind:'quote',data:collectOfficialQuote()})
+      })
+      :await fetch('/api/admin/quotes/'+encodeURIComponent(quote.id)+'/pdf',{
+        credentials:'same-origin',cache:'no-store',headers:{Accept:'application/pdf'}
+      });
     if(!response.ok){
       if(response.status===401)throw Error('Session expirée. Reconnecte-toi au Manager.');
-      throw Error('Le PDF du devis est indisponible.');
+      const kind=String(response.headers.get('Content-Type')||'');
+      const detail=kind.includes('application/json')
+        ?(await response.json().catch(()=>({}))).error:null;
+      throw Error(detail||'Le PDF du devis est indisponible.');
     }
     if(!String(response.headers.get('Content-Type')||'').includes('application/pdf'))
       throw Error('Le serveur n’a pas renvoyé un PDF.');
@@ -467,13 +478,13 @@ async function showOfficialQuotePdf(download=false,selectedQuote=null,actionButt
       openQuotePdfUrls.add(url);
       saveQuotePdfBlob(url,(quote.number||'DEVIS-BROUILLON')+'.pdf');
     }else{
-      await showManagerPdfPreview(blob,quote.number||'Brouillon de devis','devis');
+      await showManagerPdfPreview(blob,freshPreview?'Aperçu non enregistré — devis':quote.number||'Brouillon de devis','devis');
     }
   }catch(error){
     notify('PDF non ouvert : '+error.message);
   }finally{
     const current=officialQuoteState.current;
-    preview.disabled=!current?.id;
+    preview.disabled=false;
     save.disabled=!current?.id||current.status!=='finalise';
     if(actionButton&&actionButton.isConnected)actionButton.disabled=false;
   }
