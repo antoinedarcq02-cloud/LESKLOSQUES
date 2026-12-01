@@ -91,3 +91,65 @@ test('Une demande liée à une facture ou à un devis ne doit pas être supprim�
   assert.match(source,/FROM official_invoices WHERE booking_id=\?/);
   assert.match(source,/Conserve le dossier pour assurer la traçabilité comptable/);
 });
+
+
+test('L’aperçu de saisie n’enregistre ni devis ni facture et ne réserve pas de numéro',async()=>{
+  const html=read('admin/index.html');
+  const quote=read('admin/quote-builder.js');
+  const invoice=read('admin/invoice-builder.js');
+  const endpoint=read('functions/api/admin/documents-preview.js');
+  assert.match(html,/id="printOfficialQuote">Aperçu avant enregistrement/);
+  assert.match(html,/id="previewInvoice">Aperçu avant enregistrement/);
+  assert.match(quote,/kind:'quote',data:collectOfficialQuote\(\)/);
+  assert.match(invoice,/kind:'invoice',data:collectInvoice\(\)/);
+  assert.match(endpoint,/await authorize\(context, true\)/);
+  assert.doesNotMatch(endpoint,/\b(?:INSERT|UPDATE|DELETE)\b|\.run\(|\.batch\(/);
+  const source=endpoint.replace(/^import [^\n]*\n/gm,'')
+    .replace('export async function onRequestPost','async function onRequestPost');
+  const build=(authorize,render)=>Function(
+    'authorize','respond','normalizeQuote','parseInvoice',
+    'createQuotePdf','createInvoicePdf',
+    source+'\nreturn onRequestPost;'
+  )(authorize,(body,status=200)=>Response.json(body,{status}),
+    data=>({...data,quoteNormalized:true}),
+    data=>({...data,invoiceNormalized:true}),
+    (document,options)=>render('quote',document,options),
+    (document,options)=>render('invoice',document,options));
+  const noDB=new Proxy({}, {get(){throw Error('L’aperçu ne doit pas écrire ou lire D1.')}});
+  const context=kind=>({
+    env:{DB:noDB},
+    request:{
+      headers:{get:()=>null},
+      async text(){return JSON.stringify({kind,data:{lines:[],client_name:'Essai'}})}
+    }
+  });
+  const calls=[];
+  const onRequestPost=build(async (_context,write)=>{
+    assert.equal(write,true);
+    return {user:{role:'member'}};
+  },(kind,document,options)=>{
+    calls.push({kind,document,options});
+    return new TextEncoder().encode('%PDF-1.4 test');
+  });
+  for(const kind of ['quote','invoice']){
+    const response=await onRequestPost(context(kind));
+    assert.equal(response.status,200);
+    assert.equal(response.headers.get('Content-Type'),'application/pdf');
+    assert.equal(response.headers.get('Cache-Control'),'private, no-store');
+    assert.match(response.headers.get('Content-Disposition'),/inline/);
+    assert.ok((await response.text()).startsWith('%PDF-1.4'));
+  }
+  assert.equal(calls.length,2);
+  assert.deepEqual(calls.map(call=>call.kind),['quote','invoice']);
+  for(const call of calls){
+    assert.equal(call.document.number,null);
+    assert.equal(call.document.status,'brouillon');
+    assert.equal(call.options.preview,true);
+  }
+  assert.equal(calls[0].document.data.quoteNormalized,true);
+  assert.equal(calls[1].document.data.invoiceNormalized,true);
+  const noAccess=build(async()=>({
+    error:Response.json({error:'Connexion nécessaire.'},{status:401})
+  }),()=>{throw Error('PDF generation should not run when unauthenticated');});
+  assert.equal((await noAccess(context('quote'))).status,401);
+});
