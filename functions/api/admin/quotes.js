@@ -19,7 +19,8 @@ const ISSUER = ["issuer_name","issuer_address","issuer_identifier","issuer_tax_n
 const VAT_MODES = ["ttc_sans_ventilation","non_precise","franchise","20","10","5.5","0"];
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-function normalize(raw) {
+// Réutilisé par l'aperçu PDF sans enregistrement : validation identique à la sauvegarde.
+export function normalize(raw) {
   if (!raw || typeof raw !== "object" || Array.isArray(raw))
     throw new Error("Informations du devis invalides.");
   const data = {};
