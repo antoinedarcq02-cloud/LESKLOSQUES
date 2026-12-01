@@ -695,3 +695,9 @@ footer.site-footer{display:block;padding:0;background:#08080a;color:#aaa}
 .press-sources-note{font-size:11px;color:#666;line-height:1.6;margin:19px 0 0}
 @media(max-width:1050px){.press-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:690px){.press-featured{grid-template-columns:1fr}.press-featured-visual{min-height:185px;gap:9px}.press-featured-visual img{max-height:95px}.press-grid{grid-template-columns:1fr}.press-card{min-height:0}.press-featured-content{padding:24px}.press-card h3{font-size:25px}}
+
+
+/* Courtes citations originales des articles de presse */
+.press-excerpt{position:relative;margin:0 0 20px;padding:0 0 0 19px;border-left:3px solid var(--red);font-size:clamp(15px,1.55vw,18px);font-weight:600;line-height:1.75;font-style:italic}
+.press-featured .press-excerpt{color:#f5e8eb;max-width:640px;margin-bottom:0}
+.press-card .press-excerpt{color:#3a3336;font-size:15px;font-weight:600;margin-bottom:22px}
