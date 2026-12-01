@@ -213,9 +213,9 @@
             <label>Conditions particulières<textarea name="conditions" rows="3" maxlength="1400" placeholder="Annulation, frais éventuels…"></textarea></label>
             <p class="muted small">Pour que la description soit imprimée dans le tableau du PDF, inscris-la directement dans « Description sur le PDF » ci-dessus.</p>
           </details>
-          <p class="muted small">Enregistre un brouillon puis vérifie le PDF. Le devis n’est verrouillé qu’à la finalisation.</p>
+          <p class="muted small">Visualise le PDF avec les informations saisies, même avant le premier enregistrement. L’aperçu ne sauvegarde rien et n’attribue aucun numéro. Le devis n’est verrouillé qu’à la finalisation.</p>
           <div class="modal-actions official-quote-actions">
-            <button type="button" class="secondary" id="printOfficialQuote" disabled>Visualiser le PDF</button>
+            <button type="button" class="secondary" id="printOfficialQuote">Aperçu avant enregistrement</button>
             <button type="button" class="secondary" id="downloadOfficialQuote" disabled>Télécharger le PDF</button>
             <button type="button" class="secondary" id="saveOfficialQuote">Enregistrer le brouillon</button>
             <button type="button" class="primary" id="finalizeOfficialQuote">Finaliser le devis</button>
@@ -322,10 +322,10 @@
             <label>Conditions particulières<textarea name="conditions" rows="3" maxlength="1400"></textarea></label>
             <p class="muted small">La description imprimée dans le tableau du PDF est celle renseignée dans « Description sur le PDF ».</p>
           </details>
-          <p class="muted small">Enregistre d’abord un brouillon, puis vérifie le PDF. Après émission, une correction peut nécessiter un avoir ou une facture rectificative.</p>
+          <p class="muted small">Visualise le PDF avant d’enregistrer un brouillon ou d’émettre la facture. L’aperçu ne sauvegarde rien et ne crée aucun numéro de facture. Après émission, une correction peut nécessiter un avoir ou une facture rectificative.</p>
           <p class="muted small">Un PDF transmis par e-mail ne remplace pas les obligations éventuelles de facturation électronique.</p>
           <div class="modal-actions official-quote-actions">
-            <button type="button" class="secondary invoice-pdf-link" id="previewInvoice" hidden>Visualiser le PDF</button>
+            <button type="button" class="secondary invoice-pdf-link" id="previewInvoice">Aperçu avant enregistrement</button>
             <button type="button" class="secondary invoice-pdf-link" id="printInvoice" hidden>Télécharger le PDF</button>
             <button type="button" class="secondary" id="saveInvoice">Enregistrer le brouillon</button>
             <button type="button" class="primary" id="issueInvoice">Émettre la facture</button>
